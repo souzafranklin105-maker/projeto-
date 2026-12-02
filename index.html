@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FR Nexus – Sistemas, Sites e Suporte Técnico</title>
+<style>
+:root{color-scheme:dark;--bg:#03060f;--card:#0b1426;--line:#12406a;--cy:#00e5ff;--bl:#2f8bff;--pu:#9b5cff;--gr:#16e07a;--rd:#ff3b4e;--yl:#ffd400;--tx:#e8f1ff;--mu:#8aa0c0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#03060fee;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1px}
+.logo i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--cy),var(--pu));color:#000;font-weight:900;box-shadow:0 0 16px #00e5ff88}
+.logo small{display:block;font-size:9px;color:var(--cy);letter-spacing:2px;font-weight:600}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%}
+nav a{white-space:nowrap;font-size:12px;padding:7px 12px;border-radius:20px;background:#0d2a4d;border:1px solid var(--line);color:var(--cy);font-weight:600}
+nav a:hover{background:var(--cy);color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:13px 22px;font-size:15px;color:#fff;font-family:inherit}
+.b-gr{background:linear-gradient(135deg,#0fbf62,var(--gr));color:#00210f;box-shadow:0 0 18px #16e07a66}
+.b-pu{background:linear-gradient(135deg,var(--bl),var(--pu));box-shadow:0 0 18px #9b5cff66}
+.b-rd{background:linear-gradient(135deg,#c4122a,var(--rd));box-shadow:0 0 18px #ff3b4e66}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
+.hero{padding:54px 0 38px;text-align:center;background:radial-gradient(ellipse at 50% 0,#0a3a6a55,transparent 65%)}
+.tag{display:inline-block;background:#0d2a4d;border:1px solid var(--cy);color:var(--cy);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,7vw,56px);line-height:1.1;margin:16px 0;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--cy),var(--pu),var(--rd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto 22px;color:var(--mu);font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:34px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:26px;color:var(--gr)}
+.stat span{font-size:12px;color:var(--mu)}
+section{padding:46px 0}
+h2{font-size:clamp(24px,5vw,34px);margin:0 0 6px;color:var(--cy)}
+.sub{color:var(--mu);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,#10203d,var(--card));border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.card:hover{border-color:var(--cy);box-shadow:0 0 20px #00e5ff33}
+.card .ic{font-size:30px}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mu);font-size:14px}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--tx);font-size:14px}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;margin-right:4px}
+.p-gr{background:#0f5e36;color:#7dffb8}.p-rd{background:#6d1020;color:#ff9aa6}.p-yl{background:#5a4a00;color:var(--yl)}.p-pu{background:#3a1a7a;color:#cfb0ff}
+.price{font-size:30px;font-weight:900;color:var(--gr);margin:8px 0 2px}
+.price small{font-size:13px;color:var(--mu);font-weight:500}
+.hot{border-color:var(--rd);box-shadow:0 0 22px #ff3b4e44}
+.hot::before{content:"MAIS PEDIDO";position:absolute;top:-11px;right:14px;background:var(--rd);font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
+.plist{list-style:none;padding:0;margin:8px 0 0}
+.plist li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #1b3a5e;font-size:14px}
+.plist li b{color:var(--gr);white-space:nowrap}
+.demo{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media(max-width:760px){.demo{grid-template-columns:1fr}nav{display:none}}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #16355a}
+.item div span{display:block;font-size:12px;color:var(--mu)}
+.item b{color:var(--gr)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--cy);background:#0d2a4d;color:var(--cy);font-size:18px;cursor:pointer}
+.cart h3{margin-top:0;color:var(--yl)}
+.cart select,.cart input{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:#06101f;color:var(--tx);font-size:15px;font-family:inherit}
+.total{font-size:24px;font-weight:900;color:var(--gr);margin:8px 0}
+.cta-box{text-align:center;background:linear-gradient(135deg,#0a2a55,#2a0f55);border:1px solid var(--pu);border-radius:20px;padding:36px 18px}
+.steps{counter-reset:s}
+.steps .card::after{counter-increment:s;content:counter(s);position:absolute;top:14px;right:16px;font-size:30px;font-weight:900;color:#12406a}
+footer{border-top:1px solid var(--line);padding:24px 0 90px;text-align:center;color:var(--mu);font-size:13px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:var(--gr);display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 0 #16e07a99;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 16px #16e07a00}}
+@media(prefers-reduced-motion:reduce){.fab{animation:none}html{scroll-behavior:auto}}
+.adm{background:#050b17;border:1px solid var(--cy);border-radius:16px;padding:16px;box-shadow:0 0 24px #00e5ff33}
+.adm h3{margin:0 0 10px;color:var(--cy)}
+.adm input,.adm select{padding:10px;border-radius:10px;border:1px solid var(--line);background:#06101f;color:var(--tx);font-size:15px;font-family:inherit;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.row input{flex:1 1 130px}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:540px}
+.tbl th{text-align:left;color:var(--mu);font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 6px;border-bottom:1px solid #12294a}
+.tbl td input{width:90px}
+.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+.ok{background:#0f5e36;color:#7dffb8}.low{background:#6d1020;color:#ff9aa6}
+.toast{color:var(--gr);font-size:13px;min-height:20px;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#topo"><i>FR</i><div>FR NEXUS<small>TECNOLOGIA &amp; SISTEMAS</small></div></a>
+  <nav><a href="#sistemas">Sistemas</a><a href="#painel">Painel Admin</a><a href="#sites">Sites</a><a href="#cardapio">Cardápio Online</a><a href="#tecnico">Suporte Técnico</a><a href="#planos">Preços</a></nav>
+  <a class="btn b-gr" style="padding:9px 14px;font-size:13px" href="https://wa.me/5562981225308?text=Ol%C3%A1%20Franklin%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener">💬 Orçamento</a>
+</div></header>
+
+<main id="topo">
+<div class="hero"><div class="wrap">
+  <span class="tag">⚡ Atendimento em Aparecida de Goiânia e região • 100% digital</span>
+  <h1>Tecnologia que faz seu negócio <span>vender mais e perder menos</span></h1>
+  <p>Sistemas de controle de estoque, sites profissionais, cardápio online com pedido no WhatsApp e suporte técnico para computadores. Preço justo, atendimento direto comigo.</p>
+  <div class="cta">
+    <a class="btn b-gr" href="https://wa.me/5562981225308?text=Ol%C3%A1%20Franklin%2C%20quero%20fazer%20um%20or%C3%A7amento" target="_blank" rel="noopener">💬 Pedir orçamento no WhatsApp</a>
+    <a class="btn b-pu" href="#planos">Ver preços</a>
+    <a class="btn b-rd" href="#cardapio">Testar cardápio online</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>Estoque</b><span>entradas, saídas e alertas</span></div>
+    <div class="stat"><b>Sites</b><span>rápidos e no celular</span></div>
+    <div class="stat"><b>WhatsApp</b><span>pedido direto pra você</span></div>
+    <div class="stat"><b>Suporte</b><span>formatação e reparo</span></div>
+  </div>
+</div></div>
+
+<section id="sistemas"><div class="wrap">
+  <h2>🖥️ Sistema de Controle de Estoque</h2>
+  <p class="sub">Painel administrativo completo: controle tudo de qualquer lugar, sem planilha e sem dor de cabeça.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🚚</div><h3>Distribuidoras</h3><p>Controle de entrada e saída, pedidos de clientes, rotas e histórico de vendas.</p><ul><li>Cadastro de produtos e fornecedores</li><li>Pedidos com status (pendente, preparando, entregue)</li><li>Relatório por período</li></ul></div>
+    <div class="card"><div class="ic">💊</div><h3>Farmácias</h3><p>Estoque por lote e validade, com alerta antes de vencer.</p><ul><li>Aviso de validade próxima</li><li>Estoque mínimo automático</li><li>Busca rápida por nome ou código</li></ul></div>
+    <div class="card"><div class="ic">🛒</div><h3>Supermercados e mercearias</h3><p>Controle de mercadorias, vendas do dia e produtos mais vendidos.</p><ul><li>Código de barras</li><li>Caixa e vendas</li><li>Lucro por produto</li></ul></div>
+    <div class="card"><div class="ic">📊</div><h3>Painel e relatórios</h3><p>Visual moderno, fácil de usar, com login de administrador.</p><ul><li>Filtro por data (hoje, ontem, semana, mês)</li><li>Pedidos online integrados</li><li>Acesso pelo celular</li></ul></div>
+  </div>
+  <p style="margin-top:18px"><span class="pill p-gr">Sob medida</span><span class="pill p-pu">Treinamento incluso</span><span class="pill p-yl">Suporte após a entrega</span></p>
+</div></section>
+
+<section id="sites"><div class="wrap">
+  <h2>🌐 Criação de Sites para Empresas</h2>
+  <p class="sub">Apareça no Google e no Instagram com um site que passa confiança e traz cliente.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🏪</div><h3>Site institucional</h3><p>Apresente sua empresa, serviços, fotos, localização e botão direto para o WhatsApp.</p></div>
+    <div class="card"><div class="ic">📣</div><h3>Página de divulgação</h3><p>Ideal para promoções, lançamentos e para colocar no link da bio do Instagram.</p></div>
+    <div class="card"><div class="ic">🛍️</div><h3>Catálogo de produtos</h3><p>Mostre seus produtos com foto e preço. O cliente escolhe e pede pelo WhatsApp.</p></div>
+    <div class="card"><div class="ic">🎨</div><h3>Logo e identidade</h3><p>Criamos nome, logo e cores para sua marca virtual ou física.</p></div>
+  </div>
+</div></section>
+
+<section id="cardapio"><div class="wrap">
+  <h2>🍔 Cardápio Online com Carrinho</h2>
+  <p class="sub">Veja como seu cliente vai pedir: escolhe, monta o carrinho, seleciona o pagamento e o pedido chega pronto no WhatsApp da sua empresa. <b style="color:var(--yl)">Teste abaixo (demonstração).</b></p>
+  <div class="demo">
+    <div class="card" id="menu"></div>
+    <div class="card cart">
+      <h3>🛒 Seu carrinho</h3>
+      <div id="cartList" style="font-size:14px;color:var(--mu)">Nenhum item ainda.</div>
+      <input id="nome" placeholder="Seu nome">
+      <select id="pag"><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select>
+      <select id="ent"><option>Entrega</option><option>Retirada no local</option></select>
+      <div class="total" id="total">R$ 0,00</div>
+      <button class="btn b-gr" style="width:100%" id="enviar">💬 Enviar pedido no WhatsApp</button>
+    </div>
+  </div>
+  <p style="margin-top:14px;color:var(--mu);font-size:14px">No seu cardápio real, o pedido vai para o WhatsApp da sua empresa, com seus produtos, fotos e preços.</p>
+</div></section>
+
+<section id="painel"><div class="wrap">
+  <h2>🔐 Painel Administrativo do Cliente</h2>
+  <p class="sub">O dono da distribuidora altera preço, estoque e produtos sozinho, sem precisar me chamar. <b style="color:var(--yl)">Teste abaixo: mude o preço da Heineken (demonstração).</b></p>
+  <div class="adm">
+    <div id="login">
+      <h3>Entrar no painel</h3>
+      <div class="row"><input id="usr" value="admin" aria-label="Usuário"><input id="pwd" type="password" value="1234" aria-label="Senha"></div>
+      <button class="btn b-pu" id="entrar">Entrar</button>
+    </div>
+    <div id="app" hidden>
+      <h3>📦 Produtos e estoque <button class="btn b-rd sm" id="sair" style="float:right">Sair</button></h3>
+      <div class="row"><input id="busca" placeholder="🔎 Buscar produto (ex: Heineken)"></div>
+      <div class="tbl"><table><thead><tr><th>Produto</th><th>Preço (R$)</th><th>Estoque</th><th>Situação</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+      <h3 style="margin-top:16px">➕ Novo produto</h3>
+      <div class="row"><input id="np" placeholder="Nome"><input id="npr" type="number" step="0.01" placeholder="Preço"><input id="nq" type="number" placeholder="Qtd"><button class="btn b-gr sm" id="add">Cadastrar</button></div>
+      <div class="toast" id="ts"></div>
+      <p style="color:var(--mu);font-size:12px;margin:8px 0 0">Demonstração: os dados ficam só neste aparelho. No sistema real, ficam salvos online para o dono acessar de qualquer celular.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="tecnico"><div class="wrap">
+  <h2>🔧 Formatação e Suporte Técnico</h2>
+  <p class="sub">Computador lento, com vírus ou travando? Resolvo com garantia do serviço.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">💻</div><h3>Formatação</h3><p>Windows instalado, drivers, programas básicos e backup dos seus arquivos.</p></div>
+    <div class="card"><div class="ic">🛡️</div><h3>Remoção de vírus</h3><p>Limpeza completa e proteção para o computador voltar a funcionar bem.</p></div>
+    <div class="card"><div class="ic">⚡</div><h3>Otimização</h3><p>Deixe o PC mais rápido: limpeza, ajustes e orientação para troca de SSD ou memória.</p></div>
+    <div class="card"><div class="ic">📶</div><h3>Redes e impressoras</h3><p>Configuração de Wi-Fi, impressoras e acesso remoto.</p></div>
+  </div>
+</div></section>
+
+<section id="planos"><div class="wrap">
+  <h2>💰 Preços</h2>
+  <p class="sub">Valores a partir de. O orçamento final depende do que você precisa. Chame no WhatsApp e eu respondo rápido.</p>
+  <div class="grid">
+    <div class="card"><span class="pill p-pu">SITES</span><h3>Site Simples</h3><div class="price">R$ 250 <small>a partir de</small></div><ul><li>1 página com WhatsApp</li><li>Pronto para o link da bio</li><li>Layout para celular</li></ul></div>
+    <div class="card hot"><span class="pill p-rd">CARDÁPIO</span><h3>Cardápio com Carrinho</h3><div class="price">R$ 450 <small>a partir de</small></div><ul><li>Carrinho de pedidos</li><li>Forma de pagamento</li><li>Pedido direto no WhatsApp</li></ul></div>
+    <div class="card"><span class="pill p-gr">SISTEMA</span><h3>Controle de Estoque</h3><div class="price">R$ 900 <small>a partir de</small></div><ul><li>Painel administrativo</li><li>Produtos, entradas e saídas</li><li>Relatórios e treinamento</li></ul></div>
+    <div class="card"><span class="pill p-yl">LOGO</span><h3>Nome e Logo</h3><div class="price">R$ 80 <small>a partir de</small></div><ul><li>Criação de nome</li><li>Logo digital</li><li>Cores da marca</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>🔧 Serviços técnicos</h3>
+    <ul class="plist">
+      <li><span>Formatação com backup e drivers</span><b>R$ 80</b></li>
+      <li><span>Remoção de vírus e limpeza</span><b>R$ 50</b></li>
+      <li><span>Otimização / PC lento</span><b>R$ 40</b></li>
+      <li><span>Instalação de programas</span><b>R$ 30</b></li>
+      <li><span>Configuração de Wi-Fi ou impressora</span><b>R$ 40</b></li>
+      <li><span>Suporte remoto (por hora)</span><b>R$ 35</b></li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>🚀 Como funciona</h2>
+  <p class="sub">Simples, rápido e direto comigo.</p>
+  <div class="grid steps">
+    <div class="card"><h3>Você chama</h3><p>Manda mensagem no WhatsApp contando o que precisa.</p></div>
+    <div class="card"><h3>Orçamento</h3><p>Eu mando o valor e o prazo, sem compromisso.</p></div>
+    <div class="card"><h3>Eu desenvolvo</h3><p>Você acompanha e pede os ajustes.</p></div>
+    <div class="card"><h3>Entrega</h3><p>Seu site ou sistema no ar, com suporte depois.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta-box">
+  <h2 style="color:#fff">Vamos tirar sua ideia do papel?</h2>
+  <p style="color:var(--mu);margin:0 0 18px">Fale agora com o Franklin e peça seu orçamento.</p>
+  <a class="btn b-gr" href="https://wa.me/5562981225308?text=Ol%C3%A1%20Franklin%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento" target="_blank" rel="noopener">💬 Chamar no WhatsApp (62) 98122-5308</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><b style="color:var(--cy)">FR NEXUS</b> • Franklin • Aparecida de Goiânia – GO<br>Tecnologia, sistemas e suporte técnico • WhatsApp (62) 98122-5308</div></footer>
+<a class="fab" href="https://wa.me/5562981225308?text=Ol%C3%A1%20Franklin%2C%20vim%20pelo%20site" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+const itens=[["Hambúrguer artesanal","Pão, carne 150g, queijo e salada",22],["X-Bacon","Carne, bacon, queijo e molho especial",27],["Porção de batata","Batata frita crocante",18],["Refrigerante lata","350 ml",6],["Suco natural","Laranja ou limão, 400 ml",9]];
+const q=itens.map(()=>0);
+const fmt=v=>"R$ "+v.toFixed(2).replace(".",",");
+const menu=document.getElementById("menu");
+menu.innerHTML=itens.map((it,i)=>`<div class="item"><div><b style="color:var(--tx)">${it[0]}</b><span>${it[1]}</span><b>${fmt(it[2])}</b></div><div class="qty"><button aria-label="Remover" data-i="${i}" data-d="-1">−</button><span id="q${i}">0</span><button aria-label="Adicionar" data-i="${i}" data-d="1">+</button></div></div>`).join("");
+function render(){
+  let t=0,l="";
+  itens.forEach((it,i)=>{document.getElementById("q"+i).textContent=q[i];if(q[i]){t+=q[i]*it[2];l+=`<div class="item"><span>${q[i]}x ${it[0]}</span><b>${fmt(q[i]*it[2])}</b></div>`}});
+  document.getElementById("cartList").innerHTML=l||"Nenhum item ainda.";
+  document.getElementById("total").textContent=fmt(t);
+  return t;
+}
+menu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+(+b.dataset.d));render()});
+document.getElementById("enviar").onclick=()=>{
+  const t=render();if(!t){alert("Adicione pelo menos um item ao carrinho.");return}
+  let m="*Novo pedido (demonstração)*%0A";
+  itens.forEach((it,i)=>{if(q[i])m+=`${q[i]}x ${it[0]} - ${fmt(q[i]*it[2])}%0A`});
+  const n=document.getElementById("nome").value||"Cliente";
+  m+=`%0A*Total:* ${fmt(t)}%0A*Pagamento:* ${document.getElementById("pag").value}%0A*Tipo:* ${document.getElementById("ent").value}%0A*Nome:* ${encodeURIComponent(n)}`;
+  window.open("https://wa.me/5562981225308?text="+m.replace(/ /g,"%20"),"_blank");
+};
+const KEY="frnexus_demo";
+let P=[{n:"Heineken 330ml",p:8.5,q:48,m:12},{n:"Brahma lata",p:6.9,q:30,m:12},{n:"Skol 600ml",p:6.5,q:6,m:10},{n:"Coca-Cola 2L",p:9.5,q:20,m:8}];
+try{const s=localStorage.getItem(KEY);if(s)P=JSON.parse(s)}catch(e){}
+const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){$("ts").textContent=t;setTimeout(()=>{$("ts").textContent=""},2500)}
+function draw(){
+  const f=$("busca").value.toLowerCase();
+  $("tb").innerHTML=P.map((x,i)=>({x,i})).filter(o=>o.x.n.toLowerCase().includes(f)).map(({x,i})=>`<tr><td><b>${esc(x.n)}</b></td><td><input type="number" step="0.01" value="${x.p.toFixed(2)}" id="pr${i}" aria-label="Preço"> <button class="btn b-gr sm" data-a="save" data-i="${i}">Salvar</button></td><td><button class="btn b-pu sm" data-a="dec" data-i="${i}">−</button> <b>${x.q}</b> <button class="btn b-pu sm" data-a="inc" data-i="${i}">+</button></td><td><span class="pill ${x.q<=x.m?"low":"ok"}">${x.q<=x.m?"Estoque baixo":"OK"}</span></td><td><button class="btn b-rd sm" data-a="del" data-i="${i}" aria-label="Excluir">🗑</button></td></tr>`).join("")||"<tr><td colspan=5>Nenhum produto encontrado.</td></tr>";
+}
+$("entrar").onclick=()=>{if($("usr").value==="admin"&&$("pwd").value==="1234"){$("login").hidden=true;$("app").hidden=false;draw()}else alert("Usuário ou senha incorretos. Na demonstração use admin e 1234.")};
+$("sair").onclick=()=>{$("app").hidden=true;$("login").hidden=false};
+$("busca").oninput=draw;
+$("tb").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+  if(a==="save"){const v=parseFloat($("pr"+i).value);if(!(v>=0)){toast("Digite um preço válido.");return}const o=P[i].p;P[i].p=v;sv();draw();toast(`Preço de ${P[i].n} alterado de R$ ${o.toFixed(2).replace(".",",")} para R$ ${v.toFixed(2).replace(".",",")}.`);return}
+  if(a==="inc")P[i].q++;
+  if(a==="dec")P[i].q=Math.max(0,P[i].q-1);
+  if(a==="del"){if(!confirm("Excluir "+P[i].n+"?"))return;P.splice(i,1)}
+  sv();draw();
+});
+$("add").onclick=()=>{const n=$("np").value.trim(),p=parseFloat($("npr").value),q=parseInt($("nq").value||"0",10);if(!n||!(p>=0)){toast("Informe nome e preço.");return}P.push({n,p,q:q||0,m:10});sv();$("np").value=$("npr").value=$("nq").value="";draw();toast("Produto cadastrado.")};
+</script>
+</body>
+</html>
