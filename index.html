@@ -272,5 +272,26 @@ $("tb").addEventListener("click",e=>{
 });
 $("add").onclick=()=>{const n=$("np").value.trim(),p=parseFloat($("npr").value),q=parseInt($("nq").value||"0",10);if(!n||!(p>=0)){toast("Informe nome e preço.");return}P.push({n,p,q:q||0,m:10});sv();$("np").value=$("npr").value=$("nq").value="";draw();toast("Produto cadastrado.")};
 </script>
+<style>
+#radioSertanejoBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:99999;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ffd700,#ffb300);color:#7a0000;border:4px solid #c00000;border-radius:999px;padding:14px 26px;font:800 18px Arial,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:radioPulse 1.4s infinite;max-width:92vw;text-align:left}
+#radioSertanejoBtn small{display:block;font-size:11px;font-weight:700;color:#8a5a00;letter-spacing:.3px;margin-top:2px}
+#radioSertanejoBtn .ico{font-size:28px;line-height:1}
+#radioSertanejoBtn.playing{background:linear-gradient(135deg,#e53935,#b71c1c);color:#fff;border-color:#ffd700;animation:none}
+#radioSertanejoBtn.playing small{color:#ffe082}
+.bars{display:none;align-items:flex-end;gap:3px;height:22px}
+.bars i{width:5px;background:#fff;border-radius:2px;animation:barAnim .7s infinite ease-in-out}
+.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}.bars i:nth-child(4){animation-delay:.45s}
+#radioSertanejoBtn.playing .bars{display:flex}
+@keyframes barAnim{0%,100%{height:6px}50%{height:22px}}
+@keyframes radioPulse{0%{box-shadow:0 0 0 0 rgba(255,183,0,.65),0 10px 30px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 18px rgba(255,183,0,0),0 10px 30px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(255,183,0,0),0 10px 30px rgba(0,0,0,.45)}}
+#radioSertanejoAviso{position:fixed;left:50%;transform:translateX(-50%);bottom:98px;z-index:99999;background:#111;color:#fff;border:2px solid #ffd700;border-radius:12px;padding:12px 16px;font:600 14px Arial,sans-serif;display:none;max-width:92vw;text-align:center}
+#radioSertanejoAviso a{color:#ffd700}
+</style>
+<button id="radioSertanejoBtn" type="button" aria-pressed="false"><span class="ico">🎵</span><span><span id="radioSertanejoTxt">▶ OUVIR SERTANEJO ATUAL</span><small>Jorge e Mateus • Henrique e Juliano</small></span><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+<div id="radioSertanejoAviso">Não consegui tocar a rádio aqui. <a href="https://stream.geracaoradios.com.br/listen/sertanejouniversitario/radio" target="_blank" rel="noopener">Abrir a rádio Geração Sertanejo Universitário</a></div>
+<audio id="radioSertanejoAudio" preload="none"></audio>
+<script>
+(function(){var b=document.getElementById("radioSertanejoBtn"),a=document.getElementById("radioSertanejoAudio"),t=document.getElementById("radioSertanejoTxt"),av=document.getElementById("radioSertanejoAviso"),url="https://stream.geracaoradios.com.br/listen/sertanejouniversitario/radio";a.src=url;function parar(){b.classList.remove("playing");b.setAttribute("aria-pressed","false");t.textContent="▶ OUVIR SERTANEJO ATUAL"}b.addEventListener("click",function(){if(a.paused){av.style.display="none";var p=a.play();if(p)p.then(function(){b.classList.add("playing");b.setAttribute("aria-pressed","true");t.textContent="⏸ TOCANDO SERTANEJO ATUAL"}).catch(function(){av.style.display="block"})}else{a.pause();parar()}});a.addEventListener("error",function(){parar();av.style.display="block"});a.addEventListener("pause",function(){if(a.paused)parar()})})();
+</script>
 </body>
 </html>
